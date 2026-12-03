@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>울산 HD FC 팬 미니게임</title>
-<meta name="description" content="울산 HD FC 선수들이 나오는 무료 웹 미니게임 모음. 설치도 가입도 없이 링크 하나로 바로 합니다.">
+<meta name="description" content="울산 HD FC 선수들이 나오는 무료 웹 미니게임 모음. 설치나 가입 없이 링크 하나로 바로 할 수 있어요.">
 <meta name="theme-color" content="#001A4D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="울산 HD FC 팬 미니게임">
-<meta property="og:description" content="1 VS 1 축구, 얼굴 × 등번호 메모리. 설치 없이 바로 하는 무료 웹 미니게임.">
+<meta property="og:description" content="1 VS 1 축구, 얼굴 × 등번호 메모리, 파이브 벨, 리프팅. 설치 없이 바로 하는 무료 웹 미니게임.">
 <meta property="og:image" content="https://robinkim0221.github.io/img/og.jpg">
 <meta property="og:url" content="https://robinkim0221.github.io/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -30,12 +30,15 @@
   --muted: #9DB3DD;
   --grass: #2E9B4A;
   --grass2: #279043;
+  --paper: #F3F6FB;     /* 본문 바탕 */
+  --ink: #14213D;
+  --sub: #5B6B86;       /* 설명 글씨 */
   --kr: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --num: 'Barlow Condensed', 'Arial Narrow', var(--kr);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--navy); color: var(--white); font-family: var(--kr); font-size: 16px; line-height: 1.6; }
+body { margin: 0; background: var(--navy); color: var(--white); font-family: var(--kr); font-size: 16px; line-height: 1.6; word-break: keep-all; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
@@ -53,38 +56,30 @@ a { color: inherit; }
 .led i { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); flex: none; }
 .grass { height: 22px; background: repeating-linear-gradient(90deg, var(--grass) 0 64px, var(--grass2) 64px 128px); border-bottom: 3px solid rgba(255,255,255,.85); }
 
-/* ---------- 머리말 ---------- */
+/* ---------- 본문: 밝은 바탕에 흰 카드 ---------- */
+main { background: var(--paper); color: var(--ink); }
 .wrap { width: min(1040px, 100% - 32px); margin: 0 auto; }
-.intro { padding: 30px 0 8px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
-.intro img { width: 52px; height: auto; display: block; }
-h1 { margin: 0; font-weight: 900; font-size: clamp(30px, 6.4vw, 52px); line-height: 1.12; letter-spacing: -.025em; }
-.lead { margin: 12px 0 0; color: var(--muted); font-size: clamp(15.5px, 2.2vw, 18px); max-width: 34em; }
+.intro { padding: 36px 0 4px; display: flex; gap: 16px; align-items: center; }
+.intro img { width: 46px; height: auto; display: block; flex: none; }
+h1 { margin: 0; font-weight: 850; font-size: clamp(26px, 5.4vw, 40px); line-height: 1.15; letter-spacing: -.025em; color: var(--navy); }
+.lead { margin: 8px 0 0; color: var(--sub); font-size: clamp(15px, 2vw, 17px); }
 
-/* ---------- 게임 카드: 경기 일정표처럼 ---------- */
-.games { display: grid; gap: 22px; padding: 26px 0 8px; }
-@media (min-width: 760px) { .games { grid-template-columns: 1fr 1fr; gap: 26px; } }
-.game { background: var(--deep); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,8,30,.45); }
-.shot { display: block; aspect-ratio: 16 / 9; width: 100%; height: auto; object-fit: cover; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); background: #0B3F9A; }
-.body { padding: 14px 20px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-h2 { margin: 0; font-size: 25px; font-weight: 850; letter-spacing: -.02em; line-height: 1.25; }
-.game p { margin: 0; color: var(--muted); font-size: 15.5px; }
-.stats { display: flex; gap: 22px; margin: 2px 0; padding: 10px 0; border-top: 1px solid rgba(157,179,221,.22); border-bottom: 1px solid rgba(157,179,221,.22); }
-.stats div { display: flex; flex-direction: column; line-height: 1.1; }
-.stats b { font-family: var(--num); font-size: 34px; font-weight: 700; color: var(--gold); }
-.stats small { font-size: 13px; color: var(--muted); margin-top: 3px; }
-.modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.modes li { font-size: 13.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: rgba(0,64,152,.55); border: 1px solid rgba(157,179,221,.35); }
-.play { margin-top: auto; display: flex; align-items: center; justify-content: center; height: 54px; background: var(--gold); color: var(--navy);
-  font-weight: 900; font-size: 18px; text-decoration: none; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
-.play:hover { background: #FFD45C; }
+/* ---------- 게임 카드 ---------- */
+.games { display: grid; gap: 20px; padding: 28px 0 56px; }
+@media (min-width: 760px) { .games { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.game { background: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,26,77,.06), 0 8px 24px rgba(0,26,77,.08); }
+.shot { display: block; aspect-ratio: 16 / 9; width: 100%; height: auto; object-fit: cover; background: #0B3F9A; }
+.body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; color: var(--navy); }
+.game p { margin: 0; color: var(--sub); font-size: 15px; line-height: 1.55; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; padding: 0; list-style: none; }
+.meta li { font-size: 13px; font-weight: 600; color: var(--blue); padding: 3px 10px; border-radius: 999px; background: #EAF1FC; }
+.play { margin-top: auto; display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 12px; background: var(--blue); color: #FFFFFF;
+  font-family: var(--num); font-weight: 700; font-size: 22px; letter-spacing: .08em; text-decoration: none; transition: background .15s; }
+.play:hover { background: #0A4FB8; }
 .play:active { transform: translateY(1px); }
 
-/* ---------- 안내 ---------- */
-.about { display: grid; gap: 26px; padding: 34px 0 10px; }
-h3 { margin: 0 0 8px; font-size: 19px; font-weight: 850; }
-.about p { margin: 0; color: var(--muted); max-width: 32em; }
-
-footer { margin-top: 36px; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(157,179,221,.18); color: var(--muted); font-size: 13.5px; }
+footer { background: var(--paper); border-top: 1px solid #DDE4F0; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--sub); font-size: 13px; }
 footer p { margin: 0 0 4px; }
 </style>
 </head>
@@ -95,60 +90,64 @@ footer p { margin: 0 0 4px; }
   <div class="grass" aria-hidden="true"></div>
 </header>
 
-<main class="wrap">
-  <section class="intro">
-    <img src="img/emblem.png" alt="울산 HD FC 엠블럼" width="52" height="68">
-    <div>
-      <h1>울산 HD FC 팬 미니게임</h1>
-    </div>
-  </section>
-  <p class="lead">울산 선수들이 나오는 무료 웹 미니게임이에요. 앱 설치도 회원가입도 없이, 링크를 누르면 바로 시작합니다.</p>
-
-  <section class="games" aria-label="게임 목록">
-    <article class="game soccer">
-      <img class="shot" src="img/game-soccer.jpg" alt="1 VS 1 축구 경기 화면: 불꽃을 두른 조현택과 이진현" width="960" height="540">
-      <div class="body">
-        <h2>1 VS 1 축구</h2>
-        <p>선수 한 명을 골라 60초 동안 헤드 사커로 붙어요. 선수마다 필살기가 하나씩 있어요.</p>
-        <div class="stats">
-          <div><b>12</b><small>선수</small></div>
-          <div><b>60초</b><small>한 판</small></div>
-          <div><b>5</b><small>난이도</small></div>
-        </div>
-        <ul class="modes" aria-label="모드"><li>혼자 하기</li><li>둘이서 한 키보드</li><li>친구와 온라인</li></ul>
-        <a class="play" href="https://robinkim0221.github.io/ulsan-head-soccer/">경기 시작</a>
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <img src="img/emblem.png" alt="울산 HD FC 엠블럼" width="46" height="60">
+      <div>
+        <h1>울산 HD FC 팬 미니게임</h1>
+        <p class="lead">설치나 가입 없이, 링크를 누르면 바로 할 수 있어요.</p>
       </div>
-    </article>
+    </section>
 
-    <article class="game memory">
-      <img class="shot" src="img/game-memory.jpg" alt="얼굴 × 등번호 메모리 화면: 선수 얼굴 카드와 등번호 카드" width="960" height="540">
-      <div class="body">
-        <h2>얼굴 × 등번호 메모리</h2>
-        <p>선수 얼굴과 등번호 카드를 잠깐 외운 뒤, 제한 시간 안에 짝을 맞춰요.</p>
-        <div class="stats">
-          <div><b>18</b><small>카드</small></div>
-          <div><b>5</b><small>난이도</small></div>
-          <div><b>3</b><small>세트 맞추기</small></div>
+    <section class="games" aria-label="게임 목록">
+      <article class="game soccer">
+        <img class="shot" src="img/game-soccer.jpg" alt="1 VS 1 축구 경기 화면: 불꽃을 두른 조현택과 이진현" width="960" height="540" loading="lazy">
+        <div class="body">
+          <h2>1 VS 1 축구</h2>
+          <p>선수 한 명을 골라 60초 동안 헤드 사커로 맞붙어요. 선수마다 필살기가 하나씩 있어요.</p>
+          <ul class="meta"><li>AI 대전</li><li>2인 대전</li><li>온라인 대전</li><li>선수 12명</li></ul>
+          <a class="play" href="https://robinkim0221.github.io/ulsan-head-soccer/">START</a>
         </div>
-        <ul class="modes" aria-label="난이도"><li>유스</li><li>2군</li><li>1군</li><li>에이스</li><li>레전드</li></ul>
-        <a class="play" href="https://robinkim0221.github.io/ulsan-hd-memory/">시작하기</a>
-      </div>
-    </article>
-  </section>
+      </article>
 
-  <section class="about">
-    <div>
-      <h3>이런 곳이에요</h3>
-      <p>울산 HD FC 선수들이 나오는 미니게임을 한곳에 모았어요. 폰은 가로로 돌리고, 노트북은 키보드로 하면 됩니다. 새 게임이 나오면 여기에 추가돼요.</p>
-    </div>
-  </section>
+      <article class="game memory">
+        <img class="shot" src="img/game-memory.jpg" alt="얼굴 × 등번호 메모리 화면: 선수 얼굴 카드와 등번호 카드" width="960" height="540" loading="lazy">
+        <div class="body">
+          <h2>얼굴 × 등번호 메모리</h2>
+          <p>선수 얼굴과 등번호를 잠깐 외운 뒤, 제한 시간 안에 짝을 맞춰요.</p>
+          <ul class="meta"><li>1인</li><li>난이도 5단계</li><li>카드 18장</li></ul>
+          <a class="play" href="https://robinkim0221.github.io/ulsan-hd-memory/">START</a>
+        </div>
+      </article>
+
+      <article class="game bell">
+        <img class="shot" src="img/game-bell.jpg" alt="파이브 벨 화면: 원탁에 둘러앉은 이동경·에릭·야고와 펼쳐진 유니폼 카드" width="960" height="540" loading="lazy">
+        <div class="body">
+          <h2>파이브 벨</h2>
+          <p>선수들과 원탁에 둘러앉아 카드를 한 장씩 펼쳐요. 같은 유니폼이 딱 5벌이 되면 누구보다 먼저 종을 쳐요.</p>
+          <ul class="meta"><li>AI 대전</li><li>2~4명</li><li>난이도 5단계</li></ul>
+          <a class="play" href="https://robinkim0221.github.io/uhdfc-five-bell/">START</a>
+        </div>
+      </article>
+
+      <article class="game lifting">
+        <img class="shot" src="img/game-lifting.jpg" alt="리프팅 화면: 응원 띠 앞에서 공을 가슴으로 받는 선수" width="960" height="540" loading="lazy">
+        <div class="body">
+          <h2>리프팅</h2>
+          <p>떨어지는 공을 눌러 선수가 차 올리게 해요. 머리·가슴·무릎·발로 몇 개까지 이어 갈 수 있을까요?</p>
+          <ul class="meta"><li>1인</li><li>선수 33명</li><li>8가지 동작</li></ul>
+          <a class="play" href="https://robinkim0221.github.io/uhdfc-lifting/">START</a>
+        </div>
+      </article>
+    </section>
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
     <p>선수 사진 출처: 울산 HD FC 공식 홈페이지 (uhdfc.com)</p>
-    <p>무단 복제·배포 금지</p>
-    <p>© 2026 울산 HD FC 팬 미니게임</p>
+    <p>무단 복제·배포 금지 · © 2026 울산 HD FC 팬 미니게임</p>
   </div>
 </footer>
 
