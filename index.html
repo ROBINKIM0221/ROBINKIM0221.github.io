@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#001A4D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="울산 HD FC 팬 미니게임">
-<meta property="og:description" content="1 VS 1 축구, 얼굴 × 등번호 메모리, 파이브 벨, 리프팅. 설치 없이 바로 하는 무료 웹 미니게임.">
+<meta property="og:description" content="1 VS 1 축구, 파이브 벨, 얼굴 × 등번호 메모리. 설치 없이 바로 하는 무료 웹 미니게임.">
 <meta property="og:image" content="https://robinkim0221.github.io/img/og.jpg">
 <meta property="og:url" content="https://robinkim0221.github.io/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -67,6 +67,7 @@ h1 { margin: 0; font-weight: 850; font-size: clamp(26px, 5.4vw, 40px); line-heig
 /* ---------- 게임 카드 ---------- */
 .games { display: grid; gap: 20px; padding: 28px 0 56px; }
 @media (min-width: 760px) { .games { grid-template-columns: 1fr 1fr; gap: 24px; } }
+@media (min-width: 1000px) { .games { grid-template-columns: repeat(3, 1fr); } }   /* 게임 세 개를 한 줄로 */
 .game { background: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,26,77,.06), 0 8px 24px rgba(0,26,77,.08); }
 .shot { display: block; aspect-ratio: 16 / 9; width: 100%; height: auto; object-fit: cover; background: #0B3F9A; }
 .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
@@ -111,6 +112,16 @@ footer p { margin: 0 0 4px; }
         </div>
       </article>
 
+      <article class="game bell">
+        <img class="shot" src="img/game-bell.jpg" alt="파이브 벨 화면: 원탁에 둘러앉은 이동경·에릭·야고와 펼쳐진 유니폼 카드" width="960" height="540" loading="lazy">
+        <div class="body">
+          <h2>파이브 벨</h2>
+          <p>선수들과 원탁에 둘러앉아 카드를 한 장씩 펼쳐요. 같은 유니폼이 딱 5벌이 되면 누구보다 먼저 종을 쳐요. 친구와 온라인으로도 할 수 있어요.</p>
+          <ul class="meta"><li>AI 대전</li><li>온라인 대전</li><li>2~4명</li><li>난이도 5단계</li></ul>
+          <a class="play" href="https://robinkim0221.github.io/uhdfc-five-bell/">START</a>
+        </div>
+      </article>
+
       <article class="game memory">
         <img class="shot" src="img/game-memory.jpg" alt="얼굴 × 등번호 메모리 화면: 선수 얼굴 카드와 등번호 카드" width="960" height="540" loading="lazy">
         <div class="body">
@@ -118,26 +129,6 @@ footer p { margin: 0 0 4px; }
           <p>선수 얼굴과 등번호를 잠깐 외운 뒤, 제한 시간 안에 짝을 맞춰요.</p>
           <ul class="meta"><li>1인</li><li>난이도 5단계</li><li>카드 18장</li></ul>
           <a class="play" href="https://robinkim0221.github.io/ulsan-hd-memory/">START</a>
-        </div>
-      </article>
-
-      <article class="game bell">
-        <img class="shot" src="img/game-bell.jpg" alt="파이브 벨 화면: 원탁에 둘러앉은 이동경·에릭·야고와 펼쳐진 유니폼 카드" width="960" height="540" loading="lazy">
-        <div class="body">
-          <h2>파이브 벨</h2>
-          <p>선수들과 원탁에 둘러앉아 카드를 한 장씩 펼쳐요. 같은 유니폼이 딱 5벌이 되면 누구보다 먼저 종을 쳐요.</p>
-          <ul class="meta"><li>AI 대전</li><li>2~4명</li><li>난이도 5단계</li></ul>
-          <a class="play" href="https://robinkim0221.github.io/uhdfc-five-bell/">START</a>
-        </div>
-      </article>
-
-      <article class="game lifting">
-        <img class="shot" src="img/game-lifting.jpg" alt="리프팅 화면: 응원 띠 앞에서 공을 가슴으로 받는 선수" width="960" height="540" loading="lazy">
-        <div class="body">
-          <h2>리프팅</h2>
-          <p>떨어지는 공을 눌러 선수가 차 올리게 해요. 머리·가슴·무릎·발로 몇 개까지 이어 갈 수 있을까요?</p>
-          <ul class="meta"><li>1인</li><li>선수 33명</li><li>8가지 동작</li></ul>
-          <a class="play" href="https://robinkim0221.github.io/uhdfc-lifting/">START</a>
         </div>
       </article>
     </section>
